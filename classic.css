@@ -36,3 +36,50 @@ h2{font-size:clamp(2.35rem,4.2vw,4.1rem);line-height:1.12}
 .review img{max-width:100%;max-height:220px;object-fit:contain;border-radius:8px;margin:10px auto}
 @media(max-width:850px){.wrap,#method .wrap{width:calc(100% - 38px)}.hero{min-height:82svh;padding:12px 12px 72px}.hero-content{padding:55px 10px 40px}.hero:before{border-radius:22px 22px 0 0}.hero h1{font-size:clamp(3rem,8.5vw,5.8rem)}.brand{min-width:105px;padding:5px 14px 12px}.brand-logo{width:62px}.step{min-height:265px}.step .letter{font-size:10rem}.sectionhead p{max-width:100%}}
 @media(max-width:420px){.hero h1{font-size:clamp(2.65rem,11vw,3.35rem)}.hero-content .over{font-size:.7rem;letter-spacing:.04em}.hero-content p{font-size:1rem}.hero-actions .btn{padding:11px 15px}.navlinks .btn{padding:9px 13px}.order-box{padding:19px}.step .num{right:24px}.metric span{font-size:.71rem}}
+
+/* Checkout refinements only — the restored classic design stays intact. */
+#order .order-box{align-items:start;gap:clamp(24px,4vw,55px);padding:clamp(20px,4vw,45px)}
+#order .order-copy img{width:128px}
+#order-form h3{font-size:1.42rem;letter-spacing:-.035em}
+#order-form .form-note{font-size:.92rem;margin:8px 0 16px}
+#order-form fieldset{padding:0;border:0;margin:0;min-width:0}
+#order-form [hidden]{display:none!important}
+.order-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.order-availability{font-size:.83rem;color:#665335;background:#f1ece1;padding:9px 12px;border-radius:8px;margin-bottom:20px}
+.order-availability.open{color:#24543c;background:#e8f0e7}
+.order-availability.closed{color:#74552c;background:#f2e9dc}
+.order-quantity{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 21px}
+.order-quantity label{display:block;font-weight:700;font-size:.96rem}
+.order-quantity small{display:block;font-size:.76rem;color:var(--muted)}
+.order-stepper{display:grid;grid-template-columns:40px 58px 40px;direction:ltr;border:1px solid #d6d6ce;border-radius:10px;overflow:hidden;flex:none}
+.order-stepper button{height:45px;border:0;background:#f0ece2;color:var(--navy);font-size:1.35rem;line-height:1}
+.order-stepper button:hover:not(:disabled){background:#e6d8ba}
+.order-stepper input{height:45px;text-align:center;border:0;border-inline:1px solid #d6d6ce;border-radius:0;padding:4px;appearance:textfield;-moz-appearance:textfield;background:white}
+.order-stepper input::-webkit-inner-spin-button,.order-stepper input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+#order-form .fields{gap:13px}
+#order-form input,#order-form textarea{font-size:16px}
+#order-form .fields input{min-height:48px;background:#fbfaf6}
+#order-form .field{font-size:.88rem}
+#order-form .field input::placeholder{color:#858a88;font-size:.85rem}
+.order-extra{margin:15px 0;border-bottom:1px solid var(--line);padding-bottom:12px}
+.order-extra summary{font-size:.89rem;cursor:pointer;font-weight:600;color:#7d602d;padding:5px 0}
+.order-extra summary small{font-weight:400;color:var(--muted)}
+.order-extra .fields{margin-top:12px}
+.order-summary{background:#f1ede3;border:1px solid #e3dccb;display:flex;align-items:center;justify-content:space-between;gap:12px;border-radius:12px;padding:14px 15px;margin:18px 0 10px}
+.order-summary span{font-size:.88rem;font-weight:600}
+.order-summary small{display:block;color:var(--muted);font-size:.73rem}
+.order-summary strong{font-size:1.25rem;color:#775926;text-align:left}
+.order-payment-note,.order-privacy{font-size:.77rem;color:var(--muted);line-height:1.7;margin:10px 0}
+.order-privacy{text-align:center;margin:9px 0 0}
+.order-privacy a,.order-contact a{text-decoration:underline;text-underline-offset:3px}
+#order #submit{width:100%;min-height:50px;font-size:1rem}
+#order-status{min-height:0}
+.order-success{text-align:center;padding:24px 15px;background:#eff3eb;border:1px solid #d3e1ce;border-radius:15px;color:#26533c}
+.order-success svg{margin:0 auto 8px;display:block}
+.order-success h3{margin:0 0 8px}
+.order-success p{font-size:.92rem;margin:6px 0}
+.order-success .btn{margin-top:14px}
+.order-contact{margin:18px 0 0;text-align:center;color:var(--muted);font-size:.83rem}
+.order-contact a{white-space:nowrap;color:var(--navy);font-weight:600}
+@media(max-width:850px){#order .order-box{gap:24px}#order .order-copy{border-bottom:1px solid var(--line);padding-bottom:20px}#order .order-copy img{width:100px}}
+@media(max-width:420px){.order-stepper{grid-template-columns:36px 48px 36px}.order-quantity small{font-size:.7rem}.order-summary{padding:11px}.order-summary strong{font-size:1.12rem}}
