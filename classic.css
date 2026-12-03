@@ -96,3 +96,5 @@ a.btn[href="#order"]:hover,a.btn[href="#order"]:focus-visible{animation:none;box
 .digital-order .digital-availability{margin-bottom:15px;color:#80663c}
 .digital-order .btn{width:100%;white-space:normal;transform:none}
 @media(max-width:460px){.edition-options{gap:7px}.edition-option{padding:13px 10px}.edition-digital-option .edition-option{padding-left:32px}.edition-help{left:6px;top:10px;width:22px;height:22px}.edition-name{font-size:.9rem}.edition-option small{font-size:.72rem}}
+
+#order.digital-selected .order-copy #price,#order.digital-selected .order-copy #price-original,#order.digital-selected .order-copy #site-promo,#order.digital-selected .order-copy .bundle-saving,#order.digital-selected .order-copy #order-note{display:none!important}.digital-total{display:flex;justify-content:space-between;align-items:center;padding:15px 0;margin:8px 0 12px;border-bottom:1px solid #e0d8ca;color:#14283a}.digital-total strong{font-size:2rem;font-weight:700}#digital-buy{display:flex;justify-content:center;align-items:center;margin:14px 0 10px;min-height:48px}#digital-buy:hover{transform:none;background:#36536a;color:#fff}
