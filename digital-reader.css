@@ -82,3 +82,6 @@ body.reading #private-status{min-height:1em;max-height:2.6em;overflow:auto}
 
 /* Render at the actual display pixel density, without pixelated scaling. */
 .leaf canvas{image-rendering:auto;object-fit:fill}
+
+/* Avoid interpolating a transformed or fractionally sized canvas. */
+.leaf canvas{display:block;image-rendering:auto;transform:none;filter:none;opacity:1}

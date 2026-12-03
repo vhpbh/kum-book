@@ -22,12 +22,30 @@ const visibleBitmaps=new Map();
 function clearBitmaps(){for(const bitmap of visibleBitmaps.values())bitmap.close();visibleBitmaps.clear()}
 function paintLeaf(leaf){
  const source=visibleBitmaps.get(leaf);if(!source||leaf.hidden)return;
- const cv=leaf.querySelector('canvas'),dpr=Math.max(1,Math.min(3,window.devicePixelRatio||1)),w=Math.max(1,Math.round(leaf.clientWidth*dpr)),h=Math.max(1,Math.round(leaf.clientHeight*dpr));
+ const cv=leaf.querySelector('canvas'),rect=leaf.getBoundingClientRect(),dpr=window.devicePixelRatio||1;
+ const w=Math.max(1,Math.round(rect.width*dpr)),h=Math.max(1,Math.round(rect.height*dpr));
  if(cv.width===w&&cv.height===h&&cv.dataset.painted==='1')return;
- let src=source,sw=source.width,sh=source.height;
- // Halve large images in steps before the final high-quality resample.
- while(sw>w*2&&sh>h*2){const tmp=document.createElement('canvas');tmp.width=Math.ceil(sw/2);tmp.height=Math.ceil(sh/2);const tc=tmp.getContext('2d',{alpha:false});tc.imageSmoothingEnabled=true;tc.imageSmoothingQuality='high';tc.drawImage(src,0,0,tmp.width,tmp.height);src=tmp;sw=tmp.width;sh=tmp.height}
- cv.width=w;cv.height=h;const ctx=cv.getContext('2d',{alpha:false});ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';const scale=Math.min(w/sw,h/sh),dw=sw*scale,dh=sh*scale;ctx.drawImage(src,(w-dw)/2,(h-dh)/2,dw,dh);cv.dataset.painted='1';
+ const sw=source.width,sh=source.height;
+ cv.width=w;cv.height=h;
+ const ctx=cv.getContext('2d',{alpha:false,willReadFrequently:true});
+ ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+ const scale=Math.min(w/sw,h/sh),dw=sw*scale,dh=sh*scale;
+ // Resample directly from the original; do not repeatedly blur the glyph edges.
+ ctx.drawImage(source,(w-dw)/2,(h-dh)/2,dw,dh);
+ // Apply a restrained luminance-only unsharp mask for small printed lettering.
+ // Keep large/full-screen rendering untouched.
+ if(rect.width<540&&w<1500&&scale<0.8){
+  const image=ctx.getImageData(0,0,w,h),a=image.data,n=w*h,lum=new Uint8Array(n);
+  for(let i=0,p=0;i<n;i++,p+=4)lum[i]=(a[p]*54+a[p+1]*183+a[p+2]*19)>>8;
+  const amount=rect.width<440?.48:.28;
+  for(let y=1;y<h-1;y++){for(let x=1;x<w-1;x++){
+   const i=y*w+x,p=i*4,L=lum[i],blur=(4*L+lum[i-1]+lum[i+1]+lum[i-w]+lum[i+w])/8,delta=L-blur;
+   if(Math.abs(delta)<5||Math.max(a[p],a[p+1],a[p+2])-Math.min(a[p],a[p+1],a[p+2])>18)continue;
+   const shift=amount*delta;for(let k=0;k<3;k++)a[p+k]=Math.max(0,Math.min(255,a[p+k]+shift));
+  }}
+  ctx.putImageData(image,0,0);
+ }
+ cv.dataset.painted='1';
 }
 function fit(){if(!manifest)return;const count=shell.classList.contains('single')?1:2;const rect=viewport.getBoundingClientRect();const w=rect.width-24,h=rect.height-27;if(w<20||h<20)return;const r=Number.isFinite(ratio)&&ratio>0?ratio:.67;const height=Math.floor(Math.min(h,w/(r*count)));const width=Math.floor(height*r);for(const leaf of leaves){leaf.style.width=width+'px';leaf.style.height=height+'px';paintLeaf(leaf)}}
 new ResizeObserver(fit).observe(viewport);window.addEventListener('resize',fit);window.visualViewport?.addEventListener('resize',fit);
