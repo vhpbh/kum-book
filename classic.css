@@ -62,11 +62,11 @@ h2{font-size:clamp(2.35rem,4.2vw,4.1rem);line-height:1.12}
 @media(max-width:850px){#method .wrap{width:calc(100% - 38px)}#method .sectionhead{margin-bottom:24px}#method .steps{gap:13px}#method .step{padding:22px 24px}#method .step .letter{font-size:3.25rem;margin-bottom:14px}#method .step .num{top:27px;left:24px}#method .step p{margin-bottom:14px}}
 
 /* Purchase links: readable contrast and a gentle attention pulse. */
-a.btn[href="#order"]{--purchase-pulse:#c4a26965;animation:purchase-pulse 2.6s ease-out infinite;transition:transform .2s,background-color .2s,color .2s,box-shadow .2s}
+a.btn[href="#order"]{--purchase-pulse:#c4a26965;animation:purchase-pulse 2.6s ease-out infinite;transition:background-color .4s ease,color .4s ease,box-shadow .4s ease,border-color .4s ease}
 a.btn.goldbtn[href="#order"]{background-color:var(--gold2);color:var(--deep)}
-a.btn.goldbtn[href="#order"]:hover,a.btn.goldbtn[href="#order"]:focus-visible{background-color:#f1dbaa;color:var(--deep)}
+a.btn.goldbtn[href="#order"]:hover,a.btn.goldbtn[href="#order"]:focus-visible{background-color:#c7a261;color:var(--deep)}
 a.btn.dark[href="#order"]{background-color:var(--navy);color:#fff}
-a.btn.dark[href="#order"]:hover,a.btn.dark[href="#order"]:focus-visible{background-color:#25445a;color:#fff}
-a.btn[href="#order"]:hover,a.btn[href="#order"]:focus-visible{animation:none;box-shadow:0 4px 16px #b08b5033;transform:translateY(-2px)}
+a.btn.dark[href="#order"]:hover,a.btn.dark[href="#order"]:focus-visible{background-color:#36536a;color:#fff}
+a.btn[href="#order"]:hover,a.btn[href="#order"]:focus-visible{animation:none;box-shadow:none;transform:none}
 @keyframes purchase-pulse{0%,100%{box-shadow:0 0 0 0 transparent}12%{box-shadow:0 0 0 0 var(--purchase-pulse)}48%{box-shadow:0 0 0 9px transparent}49%{box-shadow:0 0 0 0 transparent}}
 @media(prefers-reduced-motion:reduce){a.btn[href="#order"]{animation:none!important;transition:none!important}a.btn[href="#order"]:hover,a.btn[href="#order"]:focus-visible{transform:none}}
