@@ -44,3 +44,19 @@ h2{font-size:clamp(2.35rem,4.2vw,4.1rem);line-height:1.12}
 #about .book:after{top:1.2%;right:-9px;width:11px;height:97.6%;z-index:-1;border-radius:0 2px 2px 0;transform:skewY(5deg);background:repeating-linear-gradient(90deg,#c5bba5 0px,#f5f0e6 1px,#ede8dc 2px,#d9d0bd 3px);box-shadow:2px 2px 3px #382f2022}
 @media(max-width:850px){#about .book-stage{padding:26px 22px 38px}#about .book{width:min(73%,300px);transform:rotateY(-6deg) rotateZ(-2deg)}}
 @media(max-width:420px){#about .book-stage{padding:24px 14px 36px}#about .book{width:min(76%,260px)}}
+
+/* The method: quiet editorial cards, matching the book site's cream and gold palette. */
+#method .wrap{width:min(1280px,calc(100% - 64px))}
+#method .sectionhead{margin-bottom:32px;gap:32px}
+#method .sectionhead h2{font-size:clamp(2.25rem,3.65vw,3.5rem);line-height:1.15}
+#method .sectionhead p{max-width:440px;font-size:1rem;line-height:1.85}
+#method .steps{gap:18px}
+#method .step{min-width:0;min-height:0;padding:26px 28px 28px;border-radius:14px;border:1px solid #ded8ca;background:#faf8f2;color:var(--ink);box-shadow:0 5px 16px #15283b05;justify-content:flex-start;transition:border-color .2s,box-shadow .2s}
+#method .step:before{content:none}
+#method .step:hover{transform:none;border-color:#cbb991;box-shadow:0 6px 20px #15283b09}
+#method .step .letter{position:static;display:block;align-self:flex-start;font-family:"Frank Ruhl Libre","Noto Serif Hebrew",serif;font-size:3.8rem;font-weight:400;line-height:1.12;color:#ad8b52;opacity:1;margin:0 0 21px}
+#method .step .num{position:absolute;top:32px;right:auto;left:26px;font-size:.76rem;font-weight:500;color:#81683e}
+#method .step h3{font-size:clamp(1.2rem,1.6vw,1.55rem);line-height:1.35;font-weight:700;letter-spacing:-.025em;margin:0 0 11px}
+#method .step p{font-size:1rem;line-height:1.8;color:#52636b;margin:0 0 20px}
+#method .step small{display:block;border-top:1px solid #e6dfd1;padding-top:14px;margin-top:auto;color:#80663c;font-size:.85rem;line-height:1.65}
+@media(max-width:850px){#method .wrap{width:calc(100% - 38px)}#method .sectionhead{margin-bottom:24px}#method .steps{gap:13px}#method .step{padding:22px 24px}#method .step .letter{font-size:3.25rem;margin-bottom:14px}#method .step .num{top:27px;left:24px}#method .step p{margin-bottom:14px}}
