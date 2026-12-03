@@ -79,3 +79,6 @@ body.reading .reader-hint{line-height:1.4}
 body.reading #private-status{min-height:1em;max-height:2.6em;overflow:auto}
 @media(max-width:650px){body.reading>header{height:42px;min-height:42px}body.reading>main{top:42px;padding:6px 8px}}
 @media(max-height:460px) and (orientation:landscape){body.reading>header{height:34px;min-height:34px;padding:3px 10px}body.reading>header img{width:42px}body.reading>main{top:34px;padding:4px 8px}body.reading .reader-title span,body.reading .reader-hint{display:none}body.reading #reader-panel{grid-template-rows:auto minmax(0,1fr) auto auto;gap:3px}body.reading .reader-actions button,body.reading .reader-bottom>button{padding:3px 10px}}
+
+/* Render at the actual display pixel density, without pixelated scaling. */
+.leaf canvas{image-rendering:auto;object-fit:fill}
