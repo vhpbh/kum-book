@@ -117,3 +117,15 @@ body.reading #private-status:empty{display:none}body.reading #private-status{fon
 @media(max-width:650px){#writing-tools{right:58px;bottom:62px;width:165px;padding:8px}#inline-note{right:auto!important;bottom:auto!important}#bookmark-go{padding:4px 6px}.reader-bottom{flex-wrap:wrap}}
 
 #inline-note .inline-actions{bottom:0;transform:translateY(0);opacity:.9}#inline-note:focus-within .inline-actions{opacity:1}
+
+/* Small brand tab matching the main website, instead of a full-width bar. */
+body>header.reader-brand-header,body.reading>header.reader-brand-header{position:fixed;top:0;right:clamp(12px,2vw,32px);left:auto;bottom:auto;display:block;width:auto;height:auto;min-height:0;padding:0;gap:0;background:transparent;z-index:24}
+.reader-brand{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:138px;padding:12px 22px 13px;background:#14283a;color:#e5ca91;border-radius:0 0 24px 24px;text-decoration:none;line-height:1}
+body>header.reader-brand-header .reader-brand img,body.reading>header.reader-brand-header .reader-brand img{width:78px;height:auto;display:block;margin:0 auto}
+.reader-brand small{font-size:.64rem;margin-top:8px;letter-spacing:.01em;color:#e5ca91;white-space:nowrap;font-weight:500}
+body:not(.reading)>main{margin-top:100px}
+body.reading>main{top:0}
+body.reading #book-viewport{padding-top:82px}
+@media(min-width:1100px){body.reading #book-viewport{padding-top:4px;padding-inline:155px}}
+@media(max-width:650px){body>header.reader-brand-header,body.reading>header.reader-brand-header{right:8px}.reader-brand{min-width:105px;padding:8px 14px 10px;border-radius:0 0 18px 18px}body>header.reader-brand-header .reader-brand img,body.reading>header.reader-brand-header .reader-brand img{width:62px}.reader-brand small{font-size:.6rem;margin-top:6px}body.reading #book-viewport{padding-top:65px}}
+@media(max-height:460px) and (orientation:landscape){body.reading .reader-brand{min-width:95px;padding:5px 10px 7px}body.reading>header.reader-brand-header .reader-brand img{width:48px}.reader-brand small{font-size:.52rem;margin-top:4px}body.reading #book-viewport{padding-top:4px;padding-inline:115px}}
