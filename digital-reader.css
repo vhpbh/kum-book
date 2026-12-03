@@ -85,3 +85,16 @@ body.reading #private-status{min-height:1em;max-height:2.6em;overflow:auto}
 
 /* Avoid interpolating a transformed or fractionally sized canvas. */
 .leaf canvas{display:block;image-rendering:auto;transform:none;filter:none;opacity:1}
+
+/* Minimal reading controls; maximize usable book area. */
+body.reading #reader-panel{grid-template-rows:minmax(0,1fr) auto auto;gap:5px}
+body.reading .reader-top{position:absolute;inset:0;pointer-events:none;z-index:22;display:block}
+body.reading #fullscreen{position:absolute;top:12px;left:16px;display:flex;gap:9px;align-items:center;justify-content:center;padding:12px 20px;border:1px solid #b99b62;background:#14283a;color:#fff;border-radius:10px;font-weight:700;font-size:1rem;box-shadow:0 3px 12px #14283a30;pointer-events:auto}
+body.reading #fullscreen:hover{background:#304a5f}
+body.reading #unlock-notes{position:absolute;right:16px;bottom:72px;display:grid;place-items:center;width:54px;height:54px;padding:0;border-radius:50%;background:#14283a;color:#f1dba9;border:1px solid #c5a369;box-shadow:0 4px 16px #14283a30;pointer-events:auto}
+body.reading #unlock-notes[aria-pressed="true"]{background:#e5ca91;color:#14283a}
+body.reading #book-viewport{padding-top:52px;padding-bottom:6px}
+body.reading .leaf{cursor:default}body.reading #book-shell.writing .leaf{cursor:crosshair}
+body.reading #private-status:empty{display:none}body.reading #private-status{font-size:.8rem}
+@media(min-width:1100px){body.reading #book-viewport{padding-top:4px}body.reading #fullscreen{top:12px;left:16px}}
+@media(max-width:650px){body.reading #fullscreen{top:6px;left:8px;padding:7px 12px;font-size:.85rem}body.reading #unlock-notes{right:8px;bottom:62px;width:44px;height:44px}body.reading #book-viewport{padding-top:44px}}
