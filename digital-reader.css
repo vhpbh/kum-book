@@ -65,3 +65,17 @@ body.reading>main{flex:1;min-height:0;width:100%;max-width:none;margin:0;padding
 #vault-dialog .vault-hint{font-size:.78rem;color:#736857}
 @media(max-width:650px){body.reading>header{padding:5px 10px;min-height:36px}.reader-top{flex-direction:column;align-items:stretch;gap:4px}.reader-title{display:none}.reader-actions{justify-content:center}.reader-actions button{padding:5px 10px;font-size:.74rem}.reader-hint{font-size:.68rem}.reader-bottom{gap:6px}.reader-bottom>button{padding:5px 10px}.page-indicator{gap:4px}#reader-status{display:none}#inline-note{left:11px!important;right:11px;top:auto!important;bottom:12px}}
 @media print{body.reading>main,body.reading>header{display:none!important}}
+
+/* Isolate the reading layout from other elements appended to the document.
+   A fixed viewport gives the book a definite, stable height. */
+body.reading{display:block;height:100dvh;overflow:hidden}
+body.reading>header{position:fixed;inset:0 0 auto;height:54px;min-height:54px;box-sizing:border-box;z-index:20}
+body.reading>main{position:fixed;inset:54px 0 0;width:auto;height:auto;min-height:0;max-height:none;max-width:none;margin:0;display:grid;grid-template-rows:minmax(0,1fr);padding:8px clamp(8px,2vw,24px);background:#eae5db;z-index:19;overflow:hidden}
+body.reading #reader-panel{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto auto;min-height:0;height:100%;width:100%;gap:5px}
+body.reading #book-viewport{height:100%;width:100%;min-height:0;padding:4px 4px 8px}
+body.reading #book-shell{max-height:none;max-width:none}
+body.reading .reader-title h1{font-size:clamp(.95rem,1.6vw,1.3rem)}
+body.reading .reader-hint{line-height:1.4}
+body.reading #private-status{min-height:1em;max-height:2.6em;overflow:auto}
+@media(max-width:650px){body.reading>header{height:42px;min-height:42px}body.reading>main{top:42px;padding:6px 8px}}
+@media(max-height:460px) and (orientation:landscape){body.reading>header{height:34px;min-height:34px;padding:3px 10px}body.reading>header img{width:42px}body.reading>main{top:34px;padding:4px 8px}body.reading .reader-title span,body.reading .reader-hint{display:none}body.reading #reader-panel{grid-template-rows:auto minmax(0,1fr) auto auto;gap:3px}body.reading .reader-actions button,body.reading .reader-bottom>button{padding:3px 10px}}
