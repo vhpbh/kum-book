@@ -70,3 +70,29 @@ a.btn.dark[href="#order"]:hover,a.btn.dark[href="#order"]:focus-visible{backgrou
 a.btn[href="#order"]:hover,a.btn[href="#order"]:focus-visible{animation:none;box-shadow:none;transform:none}
 @keyframes purchase-pulse{0%,100%{box-shadow:0 0 0 0 transparent}12%{box-shadow:0 0 0 0 var(--purchase-pulse)}48%{box-shadow:0 0 0 9px transparent}49%{box-shadow:0 0 0 0 transparent}}
 @media(prefers-reduced-motion:reduce){a.btn[href="#order"]{animation:none!important;transition:none!important}a.btn[href="#order"]:hover,a.btn[href="#order"]:focus-visible{transform:none}}
+
+/* Edition chooser; separate from the existing printed-book checkout. */
+.edition-checkout{min-width:0}
+.edition-title{font-size:1.15rem;margin:0 0 12px}
+.edition-options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.edition-option{display:flex;flex-direction:column;gap:5px;text-align:right;width:100%;height:100%;border:1px solid #ddd8cc;border-radius:12px;background:#faf8f2;color:var(--ink);padding:16px 13px;transition:background-color .25s,border-color .25s;min-width:0}
+.edition-option.selected{border-color:#a78a54;background:#f2ead8;box-shadow:inset 0 0 0 1px #a78a54}
+.edition-option:hover{border-color:#b69a69;background:#f6efdf}
+.edition-name{font-size:1rem;font-weight:700}
+.edition-option small{font-size:.77rem;color:#65727a;line-height:1.5}
+.edition-digital-option{position:relative;min-width:0}
+.edition-digital-option .edition-option{padding-left:38px}
+.edition-help{position:absolute;left:10px;top:12px;width:24px;height:24px;padding:0;border-radius:50%;border:1px solid #b59a67;background:#fffdf9;color:#795e32;font-size:.82rem;font-weight:700;display:grid;place-items:center;transition:background-color .2s}
+.edition-help:hover,.edition-help[aria-expanded="true"]{background:#eadbbc}
+.digital-help{border:1px solid #ddd4c1;border-radius:10px;background:#f8f3e9;padding:14px 16px;margin:0 0 18px;color:#52636b;font-size:.91rem;line-height:1.8}
+.digital-help strong{color:var(--ink)}
+.digital-help p{margin-top:5px}
+.edition-checkout #order-form{margin-top:22px}
+.digital-order{border-top:1px solid #e5dfd4;padding-top:22px}
+.digital-order h3{font-size:1.3rem;margin-bottom:8px}
+.digital-order>p{color:var(--muted);font-size:.95rem}
+.digital-summary{border-block:1px solid #e5dfd4;margin:18px 0;padding:12px 0;color:var(--ink);font-size:.94rem}
+.digital-summary p{padding:4px 0}
+.digital-order .digital-availability{margin-bottom:15px;color:#80663c}
+.digital-order .btn{width:100%;white-space:normal;transform:none}
+@media(max-width:460px){.edition-options{gap:7px}.edition-option{padding:13px 10px}.edition-digital-option .edition-option{padding-left:32px}.edition-help{left:6px;top:10px;width:22px;height:22px}.edition-name{font-size:.9rem}.edition-option small{font-size:.72rem}}
