@@ -40,3 +40,6 @@
 .bp-specs span{display:flex;flex-direction:column;gap:2px}.bp-specs b{font-size:.88rem}.bp-specs small{font-size:.72rem;color:#827457}
 @media(max-width:600px){#book-preview-dialog{padding:16px 14px}.bp-controls{justify-content:center}.bp-specs{grid-template-columns:repeat(2,1fr);gap:10px}#bp-stage{--bw:min(240px,56vw,28dvh);height:clamp(210px,43dvh,360px)}}
 @media(prefers-reduced-motion:reduce){#about button.book{transition:none}}
+
+/* Override the older sample-image dialog's global button and image styles. */
+#book-preview-dialog .bp-controls button{width:auto;height:auto;margin:0;display:inline-flex;align-items:center;justify-content:center;min-height:34px;border-radius:8px}#book-preview-dialog .bp-zoom button{width:34px;padding:0}#book-preview-dialog .bp-front img{max-height:none;margin:0;width:100%;height:100%}#book-preview-dialog .bp-close{flex:none}#book-preview-dialog .bp-back-sheet{font-size:2.85cqw;line-height:1.38}
