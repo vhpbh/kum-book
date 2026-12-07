@@ -25,3 +25,13 @@
 .bp-top,.bp-bottom{left:50%;top:50%;width:var(--bw);height:var(--bt);background:repeating-linear-gradient(0deg,#ddd6c9 0,#f8f5ed 1px,#eee8dc 2px);border-block:calc(var(--bw)*.0017) solid #aab1b8}
 .bp-top{transform:translate(-50%,-50%) translateY(calc(var(--bh)/-2)) rotateX(90deg)}
 .bp-bottom{transform:translate(-50%,-50%) translateY(calc(var(--bh)/2)) rotateX(-90deg)}
+
+#bp-model .bp-front,#bp-model .bp-back,#bp-model .bp-spine{background-image:url("assets/kum-cover-atlas.webp");background-repeat:no-repeat;background-color:#f5eddf;border:0;padding:0;display:block}
+#bp-model .bp-front{background-size:204.113% 100%;background-position:0 0}
+#bp-model .bp-back{background-size:205.1405% 100%;background-position:100% 0}
+#bp-model .bp-spine{background-size:4418.444% 100%;background-position:50.126% 0}
+#bp-model{will-change:auto}
+#about #book-preview-open{border-radius:0}
+#about #book-preview-open:after{width:1.55%;left:-1.45%;border-radius:0}
+
+#bp-model{position:absolute;left:50%;top:50%;margin-left:calc(var(--bw)/-2);margin-top:calc(var(--bh)/-2)}

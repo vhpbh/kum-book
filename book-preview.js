@@ -1,8 +1,9 @@
 (()=>{'use strict';
 const dialog=document.getElementById('book-preview-dialog'),stage=document.getElementById('bp-stage'),model=document.getElementById('bp-model'),opener=document.getElementById('book-preview-open');if(!dialog||!stage||!model||!opener)return;
 let x=5,y=20,zoom=1,drag=null,pinch=null;const pointers=new Map(),clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
-function render(){model.style.transform='rotateX('+x+'deg) rotateY('+y+'deg) scale('+zoom+')'}
-function fit(){if(!dialog.open)return;const w=Math.min(420,stage.clientWidth*.67,stage.clientHeight*.74*148/210);stage.style.setProperty('--bw',w+'px');stage.style.setProperty('--bh',(w*210/148)+'px');stage.style.setProperty('--bt',(w*7/148)+'px')}
+let baseWidth=240;
+function render(){const w=baseWidth*zoom;stage.style.setProperty('--bw',w+'px');stage.style.setProperty('--bh',(w*210/148)+'px');stage.style.setProperty('--bt',(w*6.9/148)+'px');model.style.transform='rotateX('+x+'deg) rotateY('+y+'deg)';}
+function fit(){if(!dialog.open)return;baseWidth=Math.min(420,stage.clientWidth*.67,stage.clientHeight*.74*148/210);render()}
 function open(){if(dialog.open)return;x=5;y=20;zoom=1;dialog.showModal();fit();render();stage.focus({preventScroll:true})}
 opener.addEventListener('click',open);opener.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
 dialog.addEventListener('close',()=>{drag=null;pinch=null;pointers.clear();opener.focus({preventScroll:true})});
