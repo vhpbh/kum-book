@@ -3,7 +3,21 @@ const dialog=document.getElementById('book-preview-dialog'),stage=document.getEl
 let x=5,y=20,zoom=1,drag=null,pinch=null;const pointers=new Map(),clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
 let baseWidth=240;
 const faces=Object.fromEntries([...model.children].map(el=>[el.classList[1].slice(3),el]));
-const atlas=new Image();atlas.src=new URL('assets/kum-cover-atlas.webp',document.baseURI).href;
+// The full-resolution atlas is the original PDF artwork, 876 x 612 PDF points.
+// In the Hebrew binding, the front is on the left and the back on the right.
+// The spine crop includes the full original signature, which overlaps the seam.
+const atlasURL=new URL('assets/kum-cover-atlas.webp?v=pdf-cover-20261207',document.baseURI).href;
+const artwork={front:[0,427],spine:[425,449],back:[449,876]};
+for(const [name,[left,right]] of Object.entries(artwork)){
+ const face=faces[name],span=right-left;
+ Object.assign(face.style,{backgroundImage:'none',backgroundColor:'#f5ecdf',overflow:'hidden',display:'block',padding:'0',border:'0',containerType:'normal'});
+ const img=document.createElement('img');
+ img.alt='';img.draggable=false;img.decoding='async';
+ Object.assign(img.style,{position:'absolute',display:'block',left:(-left/span*100)+'%',top:'0',width:(876/span*100)+'%',height:'100%',maxWidth:'none',maxHeight:'none',minWidth:'0',margin:'0',padding:'0',border:'0',borderRadius:'0',objectFit:'fill',objectPosition:'left top',transform:'none',pointerEvents:'none',opacity:'1'});
+ if(name==='front')img.addEventListener('error',()=>{const fallback=opener.querySelector('img');if(fallback&&img.src!==fallback.src){img.style.left='0';img.style.width='100%';img.src=fallback.src}},{once:true});
+ img.src=atlasURL;
+ face.replaceChildren(img);
+}
 function render(){
  const w=Math.max(1,baseWidth*zoom),h=w*210/148,t=w*6.9/148;
  Object.assign(stage.style,{direction:'ltr',perspective:'1600px'});
@@ -15,12 +29,7 @@ function render(){
  face('fore',t,h,'translateX('+(-w/2)+'px) rotateY(-90deg)');
  face('top',w,t,'translateY('+(-h/2)+'px) rotateX(90deg)');
  face('bottom',w,t,'translateY('+h/2+'px) rotateX(-90deg)');
- for(const [name,size,pos] of [['front','204.113% 100%','0 0'],['back','205.1405% 100%','100% 0'],['spine','4418.444% 100%','50.126% 0']]){
- Object.assign(faces[name].style,{backgroundImage:'url("'+atlas.src+'")',backgroundSize:size,backgroundPosition:pos,backgroundRepeat:'no-repeat'});
- }
- if(atlas.complete&&!atlas.naturalWidth){faces.front.style.backgroundImage='url("'+opener.querySelector('img').src+'")';faces.front.style.backgroundSize='100% 100%';}
 }
-atlas.addEventListener('load',()=>{if(dialog.open)render()});atlas.addEventListener('error',()=>{if(dialog.open)render()});
 function fit(){if(!dialog.open)return;const r=stage.getBoundingClientRect();if(r.width>0&&r.height>0)baseWidth=Math.min(420,r.width*.67,r.height*.74*148/210);render()}
 function open(){if(dialog.open)return;x=5;y=20;zoom=1;dialog.showModal();fit();render();requestAnimationFrame(fit);stage.focus({preventScroll:true})}
 opener.addEventListener('click',open);opener.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
